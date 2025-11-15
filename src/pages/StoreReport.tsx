@@ -168,14 +168,16 @@ const StoreReportPage = () => {
         onRefresh={handleRefresh}
       >
         <div className="w-full">
-          <label className="text-xs uppercase tracking-wide text-white/50">Rol / Kategori</label>
+          <label className="text-[11px] uppercase tracking-[0.3em] text-slate-400">
+            Rol / Kategori
+          </label>
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as CategoryFilter)}
-            className="mt-1 w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 focus:outline-none focus:border-brand-accent text-white"
+            className="mt-1 w-full bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/30 text-slate-900 transition"
           >
             {CATEGORY_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value} className="bg-brand-card text-white">
+              <option key={option.value} value={option.value} className="bg-white text-slate-900">
                 {option.label}
               </option>
             ))}

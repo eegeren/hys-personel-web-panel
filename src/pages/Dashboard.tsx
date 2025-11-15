@@ -91,7 +91,7 @@ const DashboardPage = () => {
       {personnelLoading || checkinsLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
           {Array.from({ length: 4 }).map((_, idx) => (
-            <div key={idx} className="bg-brand-card rounded-2xl p-5 border border-white/5">
+            <div key={idx} className="glass-panel rounded-2xl p-5 border border-slate-100">
               <LoadingSkeleton lines={3} />
             </div>
           ))}
@@ -102,7 +102,7 @@ const DashboardPage = () => {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
         <div className="xl:col-span-2">
           {checkinsLoading ? (
-            <div className="bg-brand-card border border-white/5 rounded-2xl p-4 h-96">
+            <div className="glass-panel border border-slate-100 rounded-2xl p-4 h-96">
               <LoadingSkeleton lines={10} />
             </div>
           ) : (

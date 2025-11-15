@@ -45,7 +45,7 @@ const PersonnelDetailPage = () => {
       <div className="flex justify-end">
         <button
           onClick={refetch}
-          className="px-4 py-2 rounded-xl bg-brand-accent text-black font-semibold"
+          className="px-4 py-2 rounded-xl bg-slate-900 text-white font-semibold shadow shadow-slate-900/30 hover:bg-slate-800 transition"
         >
           Yenile
         </button>

@@ -3,13 +3,30 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --bg-primary: #f7f9fb;
+  --bg-secondary: #eef2ff;
+  --bg-gradient: radial-gradient(circle at 20% 20%, rgba(255, 161, 102, 0.2), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(98, 133, 255, 0.25), transparent 50%),
+    linear-gradient(140deg, #ffffff 0%, #eef2ff 60%, #fff6f0 100%);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --border-color: rgba(15, 23, 42, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
 }
 
 body {
   margin: 0;
-  background-color: #0f0f11;
-  color: #ffffff;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-feature-settings: 'cv02', 'cv03', 'cv04';
+}
+
+#root {
+  min-height: 100vh;
 }
 
 ::-webkit-scrollbar {
@@ -17,14 +34,35 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #111115;
+  background: #e2e8f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ff7a18;
+  background: #ffb347;
   border-radius: 9999px;
 }
 
 .card-glow {
-  box-shadow: 0 10px 40px rgba(255, 122, 24, 0.2);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
+}
+
+.glass-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow:
+    0 20px 55px rgba(15, 23, 42, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
 }
