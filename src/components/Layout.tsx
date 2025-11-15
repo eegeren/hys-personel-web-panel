@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Sidebar from './Sidebar';
+import Topbar from './Topbar';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -9,28 +10,25 @@ const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen text-slate-900 flex overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 opacity-80">
-        <div className="absolute -top-32 -right-32 w-80 h-80 bg-white/70 blur-[160px]" />
-        <div className="absolute top-1/3 -left-10 w-96 h-96 bg-sky-200/60 blur-[200px]" />
-        <div className="absolute bottom-0 right-1/4 w-72 h-72 bg-orange-100/70 blur-[180px]" />
-      </div>
+    <div className="relative flex min-h-screen bg-slate-100 text-slate-900">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="flex-1 md:ml-64 flex flex-col min-h-screen relative z-10">
-        <header className="md:hidden sticky top-0 z-30 bg-white/80 border-b border-slate-200 backdrop-blur-xl">
-          <div className="flex items-center justify-between px-4 py-3">
-            <button
-              className="p-2 rounded-xl bg-slate-900 text-white border border-slate-800 shadow shadow-slate-900/30"
-              onClick={() => setSidebarOpen((prev) => !prev)}
-            >
-              ☰
-            </button>
-            <p className="text-sm text-slate-600 font-semibold">HYS Personel</p>
-          </div>
-        </header>
-        <main className="flex-1 p-4 md:p-8 space-y-6">
-          {children}
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="fixed inset-0 z-30 bg-slate-900/30 backdrop-blur-sm md:hidden"
+          onClick={() => setSidebarOpen(false)}
+          aria-label="Sidebari kapat"
+        />
+      )}
+      <div className="flex flex-1 flex-col md:ml-64">
+        <Topbar onMenuClick={() => setSidebarOpen(true)} />
+        <main className="flex-1 px-4 py-6 md:px-10 md:py-10">
+          <div className="mx-auto max-w-7xl space-y-8">{children}</div>
         </main>
+      </div>
+      <div className="pointer-events-none absolute inset-0 -z-10 opacity-70">
+        <div className="absolute top-10 right-10 h-64 w-64 rounded-full bg-sky-300 blur-[180px]" />
+        <div className="absolute bottom-10 left-0 h-72 w-72 rounded-full bg-rose-200 blur-[160px]" />
       </div>
     </div>
   );
